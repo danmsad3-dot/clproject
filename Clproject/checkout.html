@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KARDA — إتمام الطلب</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <div id="navbarPlaceholder"></div>
+    <div id="toastContainer" class="toast-container"></div>
+
+    <main class="flex-grow-1 py-5">
+        <div class="container">
+
+            <h2 class="section-title text-center mb-5">إتمام الطلب</h2>
+
+            <div class="row g-4">
+
+                <!-- Checkout Form -->
+                <div class="col-lg-7">
+                    <form id="checkoutForm" novalidate>
+
+                        <!-- Customer Info -->
+                        <div class="checkout-section">
+                            <h5>
+                                <i class="fa-solid fa-user ms-2"></i>
+                                بيانات العميل
+                            </h5>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label" for="custName">الاسم الكامل</label>
+                                    <input type="text" class="form-control" id="custName"
+                                           placeholder="محمد أحمد" required minlength="3" autocomplete="name">
+                                    <div class="invalid-feedback">الاسم مطلوب (3 أحرف على الأقل)</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label" for="custPhone">رقم الجوال</label>
+                                    <input type="tel" class="form-control" id="custPhone"
+                                           placeholder="05xxxxxxxx" required
+                                           pattern="^05[0-9]{8}$" maxlength="10" autocomplete="tel">
+                                    <div class="invalid-feedback">أدخل رقم جوال سعودي صحيح</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label" for="custCity">المدينة</label>
+                                    <select class="form-select" id="custCity" required>
+                                        <option value="">اختر المدينة</option>
+                                        <option>الرياض</option>
+                                        <option>جدة</option>
+                                        <option>مكة المكرمة</option>
+                                        <option>المدينة المنورة</option>
+                                        <option>الدمام</option>
+                                        <option>الخبر</option>
+                                        <option>الطائف</option>
+                                        <option>أبها</option>
+                                        <option>تبوك</option>
+                                        <option>أخرى</option>
+                                    </select>
+                                    <div class="invalid-feedback">اختر المدينة</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label" for="custEmail">البريد الإلكتروني (اختياري)</label>
+                                    <input type="email" class="form-control" id="custEmail"
+                                           placeholder="example@email.com" autocomplete="email">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label" for="custAddress">العنوان التفصيلي</label>
+                                    <textarea class="form-control" id="custAddress" rows="3"
+                                              placeholder="الحي، الشارع، رقم المبنى..." required minlength="10"></textarea>
+                                    <div class="invalid-feedback">أدخل العنوان التفصيلي</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Payment Method -->
+                        <div class="checkout-section">
+                            <h5>
+                                <i class="fa-solid fa-credit-card ms-2"></i>
+                                طريقة الدفع
+                            </h5>
+                            <div class="d-flex flex-column gap-3">
+
+                                <label class="payment-option selected" id="paymentCOD">
+                                    <input type="radio" name="payment" value="cod" checked class="d-none">
+                                    <i class="fa-solid fa-money-bill-wave"></i>
+                                    <div>
+                                        <div class="fw-bold">الدفع عند الاستلام</div>
+                                        <div class="text-muted small">ادفع نقداً عند استلام طلبك</div>
+                                    </div>
+                                </label>
+
+                                <label class="payment-option" id="paymentTransfer">
+                                    <input type="radio" name="payment" value="transfer" class="d-none">
+                                    <i class="fa-solid fa-building-columns"></i>
+                                    <div>
+                                        <div class="fw-bold">تحويل بنكي</div>
+                                        <div class="text-muted small">سيتم إرسال تفاصيل الحساب عبر واتساب</div>
+                                    </div>
+                                </label>
+
+                            </div>
+                        </div>
+
+                        <!-- Notes -->
+                        <div class="checkout-section">
+                            <h5>
+                                <i class="fa-solid fa-note-sticky ms-2"></i>
+                                ملاحظات إضافية (اختياري)
+                            </h5>
+                            <textarea class="form-control" id="custNotes" rows="2"
+                                      placeholder="أي تعليمات خاصة بالطلب..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-karda w-100 btn-lg">
+                            <i class="fa-brands fa-whatsapp ms-2" style="font-size:1.2rem"></i>
+                            تأكيد الطلب عبر واتساب
+                        </button>
+
+                    </form>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="col-lg-5">
+                    <div class="order-summary-card">
+                        <h5 class="fw-bold mb-3" style="color:var(--karda-maroon)">
+                            <i class="fa-solid fa-receipt ms-2"></i>ملخص الطلب
+                        </h5>
+
+                        <div id="checkoutItems">
+                            <!-- Rendered by checkout.js -->
+                        </div>
+
+                        <hr style="border-color:var(--karda-border)">
+
+                        <div class="summary-row">
+                            <span>المجموع الفرعي</span>
+                            <span id="coSubtotal">0 SR</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>الشحن</span>
+                            <span class="text-success fw-bold">مجاني</span>
+                        </div>
+                        <div class="summary-row mt-1">
+                            <span>الإجمالي</span>
+                            <span id="coTotal">0 SR</span>
+                        </div>
+
+                        <div class="mt-3 p-3 rounded" style="background:rgba(204,166,117,0.1);border:1px solid var(--karda-border)">
+                            <p class="mb-0 small text-muted text-center">
+                                <i class="fa-brands fa-whatsapp text-success ms-1"></i>
+                                سيتم إرسال تفاصيل طلبك عبر واتساب للتأكيد
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="karda-footer mt-auto">
+        <div class="container">
+            <p class="mb-0 small opacity-75">جميع الحقوق محفوظة &copy; 2025 KARDA</p>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="/main.js"></script>
+    <script src="/checkout.js"></script>
+</body>
+</html>

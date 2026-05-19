@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KARDA — كركديه احترافي</title>
+    <meta name="description" content="KARDA كركديه احترافي للمقاهي والمحلات، نكهة ثابتة وجودة غنية">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <div id="navbarPlaceholder"></div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Hero Section -->
+    <section class="karda-hero">
+        <div class="hero-content">
+            <h1 class="animate-in">KARDA</h1>
+            <p class="animate-in" style="animation-delay:.1s">كركديه احترافي للمقاهي والمحلات</p>
+            <p class="animate-in" style="animation-delay:.15s"><em>'نكهة ثابتة جودة غنية'</em></p>
+            <div class="animate-in" style="animation-delay:.2s">
+                <a href="#products" class="btn btn-karda btn-lg mt-2">
+                    <i class="fa-solid fa-arrow-down ms-2"></i>
+                    اطلب الآن
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-5">
+        <div class="container">
+
+            <!-- Section Header -->
+            <div class="text-center mb-4">
+                <h2 class="section-title">منتجاتنا</h2>
+                <p class="text-muted mt-2">اختر العبوة المناسبة لاحتياجاتك</p>
+            </div>
+
+            <!-- Search & Filter -->
+            <div class="row justify-content-center mb-4 search-bar g-3">
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <span class="input-group-text" style="background:var(--karda-maroon);border-color:var(--karda-border)">
+                            <i class="fa-solid fa-magnifying-glass" style="color:var(--karda-gold)"></i>
+                        </span>
+                        <input
+                            type="search"
+                            id="productSearch"
+                            class="form-control"
+                            placeholder="ابحث عن منتج..."
+                            autocomplete="off"
+                        >
+                    </div>
+                </div>
+                <div class="col-auto">
+                    <div class="d-flex gap-2 flex-wrap">
+                        <button class="filter-btn active" data-filter="all">الكل</button>
+                        <button class="filter-btn" data-filter="discount">العروض</button>
+                        <button class="filter-btn" data-filter="instock">متوفر</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Grid -->
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4" id="productGrid">
+                <!-- Rendered by main.js -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Features Strip -->
+    <section class="py-4" style="background-color:var(--karda-maroon)">
+        <div class="container">
+            <div class="row text-center g-3">
+                <div class="col-6 col-md-3">
+                    <i class="fa-solid fa-truck-fast fa-2x mb-2" style="color:var(--karda-gold)"></i>
+                    <p class="mb-0 small fw-bold" style="color:var(--karda-gold)">توصيل سريع</p>
+                </div>
+                <div class="col-6 col-md-3">
+                    <i class="fa-solid fa-award fa-2x mb-2" style="color:var(--karda-gold)"></i>
+                    <p class="mb-0 small fw-bold" style="color:var(--karda-gold)">جودة مضمونة</p>
+                </div>
+                <div class="col-6 col-md-3">
+                    <i class="fa-solid fa-headset fa-2x mb-2" style="color:var(--karda-gold)"></i>
+                    <p class="mb-0 small fw-bold" style="color:var(--karda-gold)">دعم على مدار الساعة</p>
+                </div>
+                <div class="col-6 col-md-3">
+                    <i class="fa-solid fa-rotate-left fa-2x mb-2" style="color:var(--karda-gold)"></i>
+                    <p class="mb-0 small fw-bold" style="color:var(--karda-gold)">سياسة إرجاع مرنة</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="karda-footer">
+        <div class="container">
+            <p class="mb-1">
+                <img src="/logo.jpeg" alt="KARDA" height="30" class="rounded me-2">
+                KARDA — كركديه احترافي
+            </p>
+            <p class="mb-0 small opacity-75">جميع الحقوق محفوظة &copy; 2025</p>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            KARDA.injectNavbar('home');
+
+            // Re-init theme & auth after navbar injection
+            KARDA.Theme.init();
+            KARDA.CartCounter.update();
+            KARDA.NavAuth.update();
+
+            // Initial render
+            KARDA.renderProducts('all', '');
+
+            // Search
+            $('#productSearch').on('input', function () {
+                const activeFilter = $('.filter-btn.active').data('filter') || 'all';
+                KARDA.renderProducts(activeFilter, $(this).val());
+            });
+
+            // Filter buttons
+            $(document).on('click', '.filter-btn', function () {
+                $('.filter-btn').removeClass('active');
+                $(this).addClass('active');
+                const search = $('#productSearch').val() || '';
+                KARDA.renderProducts($(this).data('filter'), search);
+            });
+
+            // Smooth scroll for hero CTA
+            $('a[href="#products"]').on('click', function (e) {
+                e.preventDefault();
+                $('html, body').animate({ scrollTop: $('#products').offset().top - 70 }, 500);
+            });
+        });
+    </script>
+</body>
+</html>
